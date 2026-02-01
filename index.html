@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔢 Guess the Number Coding Quiz!</title>
+  <!-- Link to a professional child-friendly font -->
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #4c97ff;
+      --success: #4caf50;
+      --event: #f4c20d;
+      --control: #ffab19;
+      --sensing: #4cbfe6;
+      --variables: #ff8c1a;
+      --looks: #9966ff;
+      --font-main: 'Comic Neue', 'Comic Sans MS', cursive, sans-serif;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: linear-gradient(135deg, #e1f5fe, #f3e5f5);
+      margin: 0;
+      padding: 15px;
+      color: #333;
+      font-size: 18px; /* Base font size increased */
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      text-shadow: 2px 2px #fff;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      color: #2c3e50;
+    }
+
+    p, li {
+      font-size: 1.3rem; /* Larger text for reading */
+      line-height: 1.5;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 35px;
+      border-radius: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      margin: 15px auto;
+      max-width: 750px;
+      border: 5px solid #fff;
+    }
+
+    .hidden { display: none !important; }
+
+    .big-input {
+      font-family: var(--font-main);
+      font-size: 24px; /* Huge input for small hands/eyes */
+      padding: 15px;
+      border-radius: 20px;
+      border: 4px solid var(--primary);
+      width: 85%;
+      margin: 15px 0;
+      outline: none;
+      text-align: center;
+    }
+
+    .btn {
+      font-family: var(--font-main);
+      font-size: 26px;
+      padding: 15px 40px;
+      border-radius: 60px;
+      border: none;
+      background: var(--success);
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #2e7d32;
+      font-weight: bold;
+      transition: 0.1s;
+      margin-top: 20px;
+    }
+
+    .btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #2e7d32;
+    }
+
+    .quiz-container {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 950px) {
+      .quiz-container { flex-direction: row; }
+    }
+
+    .panel {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 25px;
+      border-radius: 30px;
+      border: 5px solid #fff;
+      min-height: 550px;
+    }
+
+    h3 {
+      font-size: 1.8rem;
+      margin-top: 0;
+    }
+
+    .block {
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin: 10px 0;
+      color: #fff;
+      cursor: grab;
+      font-size: 1.1rem; /* Larger block text */
+      font-weight: 700;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      user-select: none;
+      border-left: 12px solid rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+
+    .block:hover {
+      transform: scale(1.02);
+    }
+
+    /* PictoBlox Category Colors */
+    .event { background: var(--event); color: #000; }
+    .variable { background: var(--variables); }
+    .control { background: var(--control); }
+    .sensing { background: var(--sensing); }
+    .looks { background: var(--looks); }
+
+    .dropzone {
+      min-height: 650px;
+      padding: 20px;
+      border: 6px dashed #cbd5e0;
+      border-radius: 25px;
+      background: #fdfdfd;
+      transition: 0.3s;
+    }
+
+    .dropzone.over {
+      border-color: var(--primary);
+      background: #e1f5fe;
+    }
+
+    .score-display {
+      font-size: 80px;
+      font-weight: bold;
+      color: var(--primary);
+      margin: 25px 0;
+    }
+
+    .confetti {
+      position: fixed;
+      top: -20px;
+      width: 12px;
+      height: 12px;
+      z-index: 1000;
+      animation: fall 3s linear forwards;
+    }
+
+    @keyframes fall {
+      to { transform: translateY(100vh) rotate(720deg); }
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔢 Let's Code: Number Guessing! 🔢</h1>
+
+<!-- Step 1: Login -->
+<div id="step1" class="card" style="text-align: center;">
+  <h2>Hi there! 👋</h2>
+  <p>Tell us who is coding today:</p>
+  <input class="big-input" type="text" id="studentName" placeholder="Type your name..." />
+  <input class="big-input" type="text" id="studentGrade" placeholder="What grade are you in?" />
+  <br>
+  <button class="btn" onclick="nextStep(1, 2)">Next Step ➡️</button>
+</div>
+
+<!-- Step 2: Instructions -->
+<div id="step2" class="card hidden">
+  <h2>Your Mission 🎯</h2>
+  <p>Can you arrange the blocks to build the perfect <b>Guessing Game</b>? Look at the picture and try to match the logic!</p>
+  <ul style="text-align: left; margin-bottom: 30px;">
+    <li>⭐ Start with the <b>Green Flag</b>.</li>
+    <li>⭐ Setup your <b>Variables</b> (Attempt and Secret).</li>
+    <li>⭐ Use a <b>Repeat Until</b> to keep the game going.</li>
+    <li>⭐ Check if the guess is <b>Too High</b> or <b>Too Low</b>.</li>
+  </ul>
+  <div style="text-align:center;">
+    <button class="btn" onclick="nextStep(2, 3)">Let's Build! 🚀</button>
+  </div>
+</div>
+
+<!-- Step 3: Quiz Screen -->
+<div id="step3" class="hidden">
+  <div class="quiz-container">
+    <div class="panel">
+      <h3>🧩 Puzzle Pieces</h3>
+      <div id="blocks">
+        <div class="block looks" draggable="true">say "I am thinking of a number..." for 3 seconds</div>
+        <div class="block variable" draggable="true">set Secret number to (pick random 1 to 20)</div>
+        <div class="block control" draggable="true">repeat until (GUESS = Secret number)</div>
+        <div class="block control" draggable="true">if (GUESS > Secret number) then</div>
+        <div class="block sensing" draggable="true">ask "What is your guess?" and wait</div>
+        <div class="block looks" draggable="true">say "Guess is too high" for 2 seconds</div>
+        <div class="block event" draggable="true">when green flag clicked</div>
+        <div class="block variable" draggable="true">change Attempt by 1</div>
+        <div class="block variable" draggable="true">set Attempt to 0</div>
+        <div class="block looks" draggable="true">say "Correct! Attempts: (Attempt)" for 2 seconds</div>
+        <div class="block variable" draggable="true">set GUESS to (answer)</div>
+        <div class="block looks" draggable="true">say "Guess is too low" for 2 seconds</div>
+        <div class="block control" draggable="true">else if (GUESS < Secret number) then</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>🏗️ Workspace (Drag here!)</h3>
+      <div id="dropzone" class="dropzone"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center; padding: 30px;">
+    <button class="btn" style="background: var(--primary); box-shadow: 0 6px 0 #2b6cb0;" onclick="checkAnswer()">Finish Logic ✅</button>
+  </div>
+</div>
+
+<!-- Step 4: Result Screen -->
+<div id="step4" class="card hidden" style="text-align: center;">
+  <h2 id="resultTitle" style="font-size: 3rem;"></h2>
+  <p id="resultDetails" style="font-size: 1.5rem;"></p>
+  <div id="scoreDisplay" class="score-display"></div>
+  <button class="btn" style="background: #9c27b0; box-shadow: 0 6px 0 #7b1fa2;" onclick="location.reload()">Try Once More 🔄</button>
+</div>
+
+<script>
+  let dragged = null;
+  const blocks = document.querySelectorAll('.block');
+  const dropzone = document.getElementById('dropzone');
+  const blocksZone = document.getElementById('blocks');
+
+  const correctOrder = [
+    'when green flag clicked',
+    'set Attempt to 0',
+    'set Secret number to (pick random 1 to 20)',
+    'say "I am thinking of a number..." for 3 seconds',
+    'repeat until (GUESS = Secret number)',
+    'ask "What is your guess?" and wait',
+    'set GUESS to (answer)',
+    'change Attempt by 1',
+    'if (GUESS > Secret number) then',
+    'say "Guess is too high" for 2 seconds',
+    'else if (GUESS < Secret number) then',
+    'say "Guess is too low" for 2 seconds',
+    'say "Correct! Attempts: (Attempt)" for 2 seconds'
+  ];
+
+  blocks.forEach(block => {
+    block.addEventListener('dragstart', (e) => {
+      dragged = block;
+      block.style.opacity = '0.3';
+    });
+    block.addEventListener('dragend', () => {
+      block.style.opacity = '1';
+      dragged = null;
+    });
+  });
+
+  [dropzone, blocksZone].forEach(zone => {
+    zone.addEventListener('dragover', e => {
+      e.preventDefault();
+      zone.classList.add('over');
+    });
+    zone.addEventListener('dragleave', () => zone.classList.remove('over'));
+    zone.addEventListener('drop', e => {
+      e.preventDefault();
+      zone.classList.remove('over');
+      if (dragged) zone.appendChild(dragged);
+    });
+  });
+
+  function nextStep(current, next) {
+    if (current === 1 && !document.getElementById('studentName').value) {
+      alert("Oops! Please tell us your name first! 😊");
+      return;
+    }
+    document.getElementById(`step${current}`).classList.add('hidden');
+    document.getElementById(`step${next}`).classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function createConfetti() {
+    for(let i=0; i<80; i++) {
+      const c = document.createElement('div');
+      c.className = 'confetti';
+      c.style.left = Math.random() * 100 + 'vw';
+      c.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+      c.style.animationDelay = Math.random() * 2 + 's';
+      c.style.borderRadius = '50%';
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+
+  function checkAnswer() {
+    const placed = Array.from(dropzone.children).map(b => b.textContent.trim());
+    
+    if (placed.length === 0) {
+      alert("Wait! You haven't added any blocks to your workspace! 🧩");
+      return;
+    }
+
+    let scoreCount = 0;
+    placed.forEach((text, i) => {
+      if (text === correctOrder[i]) scoreCount++;
+    });
+
+    const finalScore = Math.round((scoreCount / correctOrder.length) * 100);
+    const name = document.getElementById('studentName').value;
+    const grade = document.getElementById('studentGrade').value;
+
+    document.getElementById('step3').classList.add('hidden');
+    document.getElementById('step4').classList.remove('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const title = document.getElementById('resultTitle');
+    if (finalScore === 100) {
+      title.innerText = "🏆 Coding Legend! 🏆";
+      createConfetti();
+    } else if (finalScore > 60) {
+      title.innerText = "🌟 Fantastic! 🌟";
+    } else {
+      title.innerText = "💪 Almost There!";
+    }
+
+    document.getElementById('resultDetails').innerHTML = `<b>${name}</b> (Grade ${grade})<br>Correct Blocks: ${scoreCount} out of ${correctOrder.length}`;
+    document.getElementById('scoreDisplay').innerText = `${finalScore}%`;
+  }
+</script>
+
+</body>
+</html>
